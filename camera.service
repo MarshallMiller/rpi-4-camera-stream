@@ -1,0 +1,10 @@
+[Unit]
+Name=Camera Streamer
+
+[Service]
+ExecStart=/usr/bin/libcamera-vid -t 0 --info-text "" --nopreview --rawfull=1 --rotation=180 --mode 2304:1296 --width=1920 --height=1080 --lores-width=0 --lores-height=0 --autofocus-mode manual --lens-position 2.5 --listen -o tcp://0.0.0.0:8889
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target
